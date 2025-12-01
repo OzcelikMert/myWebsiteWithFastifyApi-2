@@ -8,6 +8,7 @@ import { SubscriberApiEndPoint } from '@constants/apiEndPoints/subscriber.api.en
 import { SitemapApiEndPoint } from '@constants/apiEndPoints/sitemap.api.endPoint';
 import { NavigationApiEndPoint } from '@constants/apiEndPoints/navigation.api.endPoint';
 import { ComponentApiEndPoint } from '@constants/apiEndPoints/component.api.endPoint';
+import { ViewApiEndPoint } from './view.api.endPoint';
 
 export class ApiEndPoints {
   static get USER() {
@@ -78,5 +79,12 @@ export class ApiEndPoints {
   }
   static get COMPONENT_WITH() {
     return new ComponentApiEndPoint();
+  }
+
+  static get VIEW() {
+    return '/view';
+  }
+  static get VIEW_WITH() {
+    return new ViewApiEndPoint();
   }
 }
