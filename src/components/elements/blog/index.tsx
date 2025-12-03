@@ -100,7 +100,7 @@ const ComponentBlog = React.memo((props: IComponentProps) => {
                     key={`blog-author-${author._id}`}
                     item={author}
                     index={index}
-                    isLast={authors.length >= index + 1}
+                    isLast={authors.length == index + 1}
                   />
                 ))}
               </div>

@@ -23,7 +23,7 @@ const ComponentBlogAuthor = React.memo((props: IComponentProps) => {
       >
         <span>{props.item.name}</span>
       </a>
-      {!props.isLast ? ' & ' : ''}
+      {!props.isLast ? ' & ' : ' '}
     </span>
   );
 });
