@@ -1,17 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { IComponentGetResultService } from 'types/services/component.service';
 import Image from 'next/image';
 import { ImageSourceUtil } from '@utils/imageSource.util';
-import ComponentLoadingButton from '@components/elements/button/withLoading';
 import { SubscriberService } from '@services/subscriber.service';
 import { AnimationOnScroll } from 'react-animation-on-scroll';
-import { VariableLibrary } from '@library/variable';
 import { HelperUtil } from '@utils/helper.util';
-import { useFormReducer } from '@library/react/handles/form';
 import { IComponentWithServerSideProps } from 'types/components/ssr';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { SubscriberSchema } from 'schemas/subscriber.schema';
+import { SubscriberSchema } from '@schemas/subscriber.schema';
 import ComponentThemeSubscribeForm from './form';
 import ComponentThemeSubscribeSuccessMessage from './successMessage';
 

@@ -2,7 +2,6 @@ import React from 'react';
 import { IUserGetResultService } from 'types/services/user.service';
 import Image from 'next/image';
 import { ImageSourceUtil } from '@utils/imageSource.util';
-import { IComponentWithServerSideProps } from 'types/components/ssr';
 
 type IComponentProps = {
   item: IUserGetResultService;

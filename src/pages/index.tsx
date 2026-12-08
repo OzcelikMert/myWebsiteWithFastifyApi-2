@@ -4,7 +4,6 @@ import { PageTypeId } from '@constants/pageTypes';
 import ComponentThemeSelectedComponents from '@components/theme/selectedComponents';
 import ComponentAppLayout from '@components/app/layout';
 import { wrapper } from '@redux/store';
-import { useAppSelector } from '@redux/hooks';
 
 export default function PageHome() {
   return (

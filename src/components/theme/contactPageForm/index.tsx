@@ -6,7 +6,7 @@ import { HelperUtil } from '@utils/helper.util';
 import { IComponentWithServerSideProps } from 'types/components/ssr';
 import { IActionWithPayload } from 'types/hooks';
 import { useForm } from 'react-hook-form';
-import { MailerSchema } from 'schemas/mailer.schema';
+import { MailerSchema } from '@schemas/mailer.schema';
 import ComponentForm from '@components/elements/form';
 import ComponentFormInput from '@components/elements/form/inputs/input';
 

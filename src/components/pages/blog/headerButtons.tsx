@@ -1,11 +1,4 @@
 import React from 'react';
-import Image from 'next/image';
-import { ImageSourceUtil } from '@utils/imageSource.util';
-import { useAppSelector } from '@redux/hooks';
-import { UrlUtil } from '@utils/url.util';
-import { EndPoints } from '@constants/endPoints';
-import { DateMask } from '@library/variable/date';
-import { IPostGetPrevNextResultService } from 'types/services/post.service';
 
 type IComponentProps = {
   views: number;

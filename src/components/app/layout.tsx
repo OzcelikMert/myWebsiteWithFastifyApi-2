@@ -7,8 +7,6 @@ import ComponentThemeFooter from '@components/theme/footer';
 import ComponentThemeNavbar from '@components/theme/navbar';
 import ComponentThemeHeader from '@components/theme/header';
 import { useAppSelector } from '@redux/hooks';
-import { useEffectAfterDidMount } from '@library/react/hooks';
-import { ApiEndPoints } from '@constants/apiEndPoints';
 import { ViewService } from '@services/view.service';
 
 type IComponentProps = {

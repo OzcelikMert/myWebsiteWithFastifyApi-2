@@ -1,8 +1,7 @@
 import { ILanguageKeys } from 'types/constants/languageKeys';
-import { ZodIssueCode } from 'zod';
 
 const getFormInputErrorText = (errorCode?: any): ILanguageKeys => {
-  switch (errorCode as ZodIssueCode) {
+  switch (errorCode) {
     case 'invalid_string':
     case 'invalid_arguments':
     case 'invalid_date':

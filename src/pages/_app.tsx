@@ -1,5 +1,5 @@
 import type { AppProps } from 'next/app';
-import React, { useEffect } from 'react';
+import React from 'react';
 
 import '@styles/global.scss';
 

@@ -9,7 +9,6 @@ const nextConfig: NextConfig = {
     RUN_TYPE: process.env.RUN_TYPE,
   },
   reactStrictMode: true,
-  swcMinify: true,
   images: {
     remotePatterns: [
       {

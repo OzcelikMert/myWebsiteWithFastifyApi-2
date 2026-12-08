@@ -1,6 +1,5 @@
 import React from 'react';
 import { useAppSelector } from '@redux/hooks';
-import { selectTranslation } from '@redux/features/translationSlice';
 import { UrlUtil } from '@utils/url.util';
 import { EndPoints } from '@constants/endPoints';
 import { IPostTermPopulateService } from 'types/services/postTerm.service';

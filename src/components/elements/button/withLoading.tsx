@@ -1,5 +1,3 @@
-import { useFormReducer } from '@library/react/handles/form';
-import { VariableLibrary } from '@library/variable';
 import React, { useState } from 'react';
 import ComponentButtonLoading from './loading';
 import ComponentButton, { IComponentButtonProps } from '.';

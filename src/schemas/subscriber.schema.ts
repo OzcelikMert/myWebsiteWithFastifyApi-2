@@ -1,4 +1,4 @@
-import { object, string, array, z } from 'zod';
+import { object, string, z } from 'zod';
 
 const postSchema = object({
   email: string().min(1).email(),

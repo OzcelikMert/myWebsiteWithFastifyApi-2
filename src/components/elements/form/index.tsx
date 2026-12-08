@@ -2,12 +2,9 @@ import {
   FieldError,
   FieldErrors,
   FormProvider,
-  useFormContext,
   UseFormReturn,
 } from 'react-hook-form';
 import React from 'react';
-import { useAppSelector } from '@redux/hooks';
-import { selectTranslation } from '@redux/features/translationSlice';
 import { useEffectAfterDidMount } from '@library/react/hooks';
 import { Form } from 'react-bootstrap';
 import ComponentButtonLoading from '../button/loading';
