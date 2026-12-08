@@ -1,3 +1,4 @@
+import { ArrayLibrary } from '@library/variable/array';
 import React from 'react';
 import ComponentThemeError404 from '@components/theme/error404';
 import ComponentAppLayout from '@components/app/layout';
@@ -9,7 +10,7 @@ export default function Page404() {
     (state) => state.pageState.publicComponents
   );
 
-  const component404 = publicComponents.findSingle(
+  const component404 = ArrayLibrary.findSingle(publicComponents, 
     'key',
     ComponentKey.Error404
   );

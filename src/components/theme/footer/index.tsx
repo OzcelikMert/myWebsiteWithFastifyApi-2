@@ -16,6 +16,7 @@ import { HelperUtil } from '@utils/helper.util';
 import { IComponentWithServerSideProps } from 'types/components/ssr';
 import { EndPoints } from '@constants/endPoints';
 import { ILanguageModel } from 'types/models/language.model';
+import { DateLibrary } from '@library/variable/date';
 
 const Navigation = React.memo((props: INavigationGetResultService) => {
   return (
@@ -186,7 +187,7 @@ const ComponentThemeFooter: IComponentWithServerSideProps<IComponentProps> =
           <div className="text-center mt-3">
             <small>
               © {appState.settings.seoContents?.title}{' '}
-              {new Date().getStringWithMask('yyyy')}. All rights reserved.
+              {DateLibrary.getStringWithMask(new Date(), 'yyyy')}. All rights reserved.
             </small>
           </div>
         </div>

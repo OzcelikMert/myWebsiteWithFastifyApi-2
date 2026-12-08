@@ -5,6 +5,7 @@ import { IPostGetManyResultService } from 'types/services/post.service';
 import { UrlUtil } from '@utils/url.util';
 import { EndPoints } from '@constants/endPoints';
 import { DateMask } from '@library/variable/date';
+import { DateLibrary } from '@library/variable/date';
 import { useAppSelector } from '@redux/hooks';
 import { selectTranslation } from '@redux/features/translationSlice';
 import ComponentBlogAuthorImage from './authorImage';
@@ -105,7 +106,7 @@ const ComponentBlog = React.memo((props: IComponentProps) => {
                 ))}
               </div>
               <div className="meta-date">
-                <time dateTime={date.getStringWithMask(DateMask.DATE)}>
+                <time dateTime={DateLibrary.getStringWithMask(date, DateMask.DATE)}>
                   <span>{date.toDateString()}</span>
                 </time>
               </div>

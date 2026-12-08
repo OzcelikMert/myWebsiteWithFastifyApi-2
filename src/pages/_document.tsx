@@ -1,3 +1,4 @@
+import { ArrayLibrary } from '@library/variable/array';
 import React from 'react';
 import { Html, Head, Main, NextScript } from 'next/document';
 import { LanguageUtil } from '@utils/language.util';
@@ -9,7 +10,7 @@ export default function HTMLDocument({ ...props }: any) {
 
   if (initialState) {
     const appState = initialState.appState;
-    const language = appState.languages.findSingle(
+    const language = ArrayLibrary.findSingle(appState.languages, 
       '_id',
       appState.selectedLangId
     );

@@ -7,6 +7,7 @@ import { selectTranslation } from '@redux/features/translationSlice';
 import { UrlUtil } from '@utils/url.util';
 import { EndPoints } from '@constants/endPoints';
 import { DateMask } from '@library/variable/date';
+import { DateLibrary } from '@library/variable/date';
 
 type IComponentProps = {
   item: IUserPopulateService;
@@ -47,7 +48,7 @@ const ComponentPageBlogAuthor = React.memo((props: IComponentProps) => {
               </a>
             </div>
             <div className="date">
-              <time dateTime={date.getStringWithMask(DateMask.DATE)}>
+              <time dateTime={DateLibrary.getStringWithMask(date, DateMask.DATE)}>
                 <span>{date.toDateString()}</span>
               </time>
             </div>

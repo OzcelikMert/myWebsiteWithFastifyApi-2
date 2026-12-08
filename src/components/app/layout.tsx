@@ -8,6 +8,7 @@ import ComponentThemeNavbar from '@components/theme/navbar';
 import ComponentThemeHeader from '@components/theme/header';
 import { useAppSelector } from '@redux/hooks';
 import { ViewService } from '@services/view.service';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IComponentProps = {
   children: React.ReactNode;
@@ -31,19 +32,19 @@ export default function ComponentAppLayout({
     return () => ws.close();
   }, []);
 
-  const subscribeComponent = pageState.publicComponents?.findSingle(
+  const subscribeComponent = pageState.publicComponents && ArrayLibrary.findSingle(pageState.publicComponents,
     'key',
     ComponentKey.Subscribe
   );
-  const footerComponent = pageState.publicComponents?.findSingle(
+  const footerComponent = pageState.publicComponents && ArrayLibrary.findSingle(pageState.publicComponents,
     'key',
     ComponentKey.Footer
   );
-  const navbarComponent = pageState.publicComponents?.findSingle(
+  const navbarComponent = pageState.publicComponents && ArrayLibrary.findSingle(pageState.publicComponents,
     'key',
     ComponentKey.Navbar
   );
-  const videoHeaderComponent = pageState.publicComponents?.findSingle(
+  const videoHeaderComponent = pageState.publicComponents && ArrayLibrary.findSingle(pageState.publicComponents,
     'key',
     ComponentKey.Header
   );

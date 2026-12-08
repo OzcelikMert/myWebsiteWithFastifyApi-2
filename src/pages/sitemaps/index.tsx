@@ -5,6 +5,8 @@ import { SitemapService } from '@services/sitemap.service';
 import { SitemapUtil } from '@utils/sitemap.util';
 import { LanguageUtil } from '@utils/language.util';
 import { wrapper } from '@redux/store';
+import { ArrayLibrary } from '@library/variable/array';
+import { StringLibrary } from '@library/variable/string';
 
 export default function PageSitemapsXML() {
   return null;
@@ -18,7 +20,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
     const appState = store.getState().appState;
 
     const typeName = (context.query?.typeName as string) ?? '';
-    const typeId = PostUtil.getTypeId(typeName.toCapitalizeCase());
+  const typeId = PostUtil.getTypeId(StringLibrary.toCapitalizeCase(typeName));
     const page = Number(context.query?.page ?? 1);
 
     const serviceResult = await SitemapService.getPost(
@@ -44,14 +46,14 @@ export const getServerSideProps = wrapper.getServerSideProps(
       };
 
       for (const post of serviceResult.data) {
-        const defaultContent = post.contents.findSingle(
+        const defaultContent = ArrayLibrary.findSingle(post.contents,
           'langId',
           appState.defaultLangId
         );
         if (defaultContent) {
           sitemapData.urlset.url.push({
             'xhtml:link': post.contents.map((content) => {
-              const language = appState.languages!.findSingle(
+              const language = ArrayLibrary.findSingle(appState.languages!,
                 '_id',
                 content.langId
               );
@@ -92,7 +94,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
         }
       }
 
-      sitemapData.urlset.url = sitemapData.urlset.url.orderBy(
+      sitemapData.urlset.url = ArrayLibrary.orderBy(sitemapData.urlset.url,
         'priority',
         'desc'
       );

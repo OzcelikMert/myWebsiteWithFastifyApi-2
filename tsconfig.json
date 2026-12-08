@@ -3,40 +3,76 @@
     "target": "ESNext",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "jsx": "preserve",
-
+    "jsx": "react-jsx",
     "strict": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "esModuleInterop": true,
-
     "allowJs": true,
     "allowArbitraryExtensions": true,
-
     "noEmit": true,
     "sourceMap": true,
     "incremental": true,
     "outDir": "./dist",
-
     "resolveJsonModule": true,
     "isolatedModules": true,
-
-    "typeRoots": ["./node_modules/@types", "./src/types", "node"],
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "typeRoots": [
+      "./node_modules/@types",
+      "./src/types",
+      "node"
+    ],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "paths": {
-      "@pages/*": ["./src/pages/*"],
-      "@components/*": ["./src/components/*"],
-      "@classes/*": ["./src/classes/*"],
-      "types/*": ["./src/types/*"],
-      "@styles/*": ["./src/assets/styles/*"],
-      "@services/*": ["./src/services/*"],
-      "@constants/*": ["./src/constants/*"],
-      "@library/*": ["./src/library/*"],
-      "@utils/*": ["./src/utils/*"],
-      "@redux/*": ["./src/redux/*"],
-      "@schemas/*": ["./src/schemas/*"]
+      "@pages/*": [
+        "./src/pages/*"
+      ],
+      "@components/*": [
+        "./src/components/*"
+      ],
+      "@classes/*": [
+        "./src/classes/*"
+      ],
+      "types/*": [
+        "./src/types/*"
+      ],
+      "@styles/*": [
+        "./src/assets/styles/*"
+      ],
+      "@services/*": [
+        "./src/services/*"
+      ],
+      "@constants/*": [
+        "./src/constants/*"
+      ],
+      "@library/*": [
+        "./src/library/*"
+      ],
+      "@utils/*": [
+        "./src/utils/*"
+      ],
+      "@redux/*": [
+        "./src/redux/*"
+      ],
+      "@schemas/*": [
+        "./src/schemas/*"
+      ]
     }
   },
-  "include": ["next-env.d.ts", "next.config.ts", "./src/**/*.ts", "./src/**/*.tsx", "./src/**/*.d.ts", "tests/**/*.ts"],
-  "exclude": ["node_modules", "./src/**/.*/", "dist"]
+  "include": [
+    "next-env.d.ts",
+    "next.config.ts",
+    "./src/**/*.ts",
+    "./src/**/*.tsx",
+    "./src/**/*.d.ts",
+    "tests/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "./src/**/.*/",
+    "dist"
+  ]
 }

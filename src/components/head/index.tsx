@@ -1,3 +1,4 @@
+import { ArrayLibrary } from '@library/variable/array';
 import React from 'react';
 import Head from 'next/head';
 import { ImageSourceUtil } from '@utils/imageSource.util';
@@ -12,7 +13,7 @@ const Alternate = React.memo(
   (props: { item: IPostAlternateService; appState: IAppState }) => {
     // const appState = useAppSelector((state) => state.appState);
 
-    const language = props.appState.languages.findSingle(
+    const language = ArrayLibrary.findSingle(props.appState.languages, 
       '_id',
       props.item.langId
     );
@@ -39,7 +40,7 @@ const FacebookAlternate = React.memo(
   (props: { item: IPostAlternateService; appState: IAppState }) => {
     //const appState = useAppSelector((state) => state.appState);
 
-    const language = props.appState.languages.findSingle(
+    const language = ArrayLibrary.findSingle(props.appState.languages, 
       '_id',
       props.item.langId
     );
@@ -94,7 +95,7 @@ const ComponentHead = React.memo((props: IComponentProps) => {
     appState.settings.seoContents?.content ||
     '';
   const logo = ImageSourceUtil.getUploadedImageSrc(appState.settings.logo);
-  const language = appState.languages.findSingle(
+  const language = ArrayLibrary.findSingle(appState.languages, 
     '_id',
     appState.selectedLangId
   );

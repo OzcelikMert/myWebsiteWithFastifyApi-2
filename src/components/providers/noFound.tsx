@@ -1,3 +1,4 @@
+import { ArrayLibrary } from '@library/variable/array';
 import React from 'react';
 import ComponentThemeError404 from '@components/theme/error404';
 import { ComponentKey } from '@constants/componentKeys';
@@ -11,7 +12,7 @@ const ProviderNoFound = (props: IComponentProps) => {
   const pageState = useAppSelector((state) => state.pageState);
 
   if (!pageState.page) {
-    const component404 = pageState.publicComponents.findSingle(
+    const component404 = ArrayLibrary.findSingle(pageState.publicComponents, 
       'key',
       ComponentKey.Error404
     );

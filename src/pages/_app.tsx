@@ -3,11 +3,7 @@ import React from 'react';
 
 import '@styles/global.scss';
 
-import '@library/variable/array';
-import '@library/variable/string';
-import '@library/variable/number';
-import '@library/variable/date';
-import '@library/variable/math';
+import { ArrayLibrary } from '@library/variable/array';
 
 import { PageSSRUtil } from '@utils/ssr/page.ssr.util';
 import { SettingService } from '@services/setting.service';
@@ -57,7 +53,7 @@ MyApp.getInitialProps = wrapper.getInitialAppProps((store) => async (props) => {
         await PageSSRUtil.initPublicComponents(store, req);
         // Set public words for t function
         const publicComponents = store.getState().pageState.publicComponents;
-        const componentStaticContents = publicComponents.findSingle(
+        const componentStaticContents = ArrayLibrary.findSingle(publicComponents,
           'key',
           ComponentKey.StaticContents
         );

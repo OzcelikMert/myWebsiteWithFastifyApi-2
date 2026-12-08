@@ -1,9 +1,10 @@
 import { VariableLibrary } from '@library/variable';
+import { StringLibrary } from '@library/variable/string';
 import { PathUtil } from './path.util';
 
 const getUploadedImageSrc = (imageName?: string): string => {
   return imageName && !VariableLibrary.isEmpty(imageName)
-    ? imageName.isUrl()
+    ? StringLibrary.isUrl(imageName)
       ? imageName
       : PathUtil.getImageURL() + imageName
     : PathUtil.getStaticURL() + 'empty.jpg';

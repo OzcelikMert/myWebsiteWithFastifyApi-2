@@ -2,6 +2,7 @@ import React from 'react';
 import { INavigationGetResultService } from 'types/services/navigation.service';
 import { NavDropdown } from 'react-bootstrap';
 import ComponentThemeNavbarDropdownItem from './dropdownItem';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IComponentProps = {
   item: INavigationGetResultService;
@@ -24,7 +25,7 @@ const ComponentThemeNavbarDropdown = React.memo((props: IComponentProps) => {
       onClick={(event) => props.onToggleDropdown(props.item._id)}
     >
       {props.children.map((child, childIndex) => {
-        const children = props.items.findMulti('parentId', child._id) ?? [];
+        const children = ArrayLibrary.findMulti(props.items, 'parentId', child._id);
 
         if (children.length > 0) {
           return (

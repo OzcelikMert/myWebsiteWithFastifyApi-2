@@ -12,6 +12,7 @@ import {
   setSelectedLangCodeState,
   setSelectedLangIdState,
 } from '@redux/features/appSlice';
+import { ArrayLibrary } from '@library/variable/array';
 
 const init = async (
   store: IAppStore,
@@ -28,7 +29,7 @@ const init = async (
     ).data ?? [];
 
   // Find default language
-  const foundDefaultLanguage = languages.findSingle('isDefault', true);
+  const foundDefaultLanguage = ArrayLibrary.findSingle(languages, 'isDefault', true);
   if (foundDefaultLanguage) {
     store.dispatch(setLanguagesState(languages));
     store.dispatch(setDefaultLangIdState(foundDefaultLanguage._id));
@@ -54,12 +55,12 @@ const init = async (
         } else {
           // Find cookie lang code
           const langKeys = req.cookies.langCode?.split('-') || ['', ''];
-          const foundCookieLanguagesWithKey = appState.languages.findMulti(
+          const foundCookieLanguagesWithKey = ArrayLibrary.findMulti(appState.languages,
             'shortKey',
             langKeys[0]
           );
           const foundCookieLanguageWithLocale =
-            foundCookieLanguagesWithKey.findSingle('locale', langKeys[1]);
+            ArrayLibrary.findSingle(foundCookieLanguagesWithKey, 'locale', langKeys[1]);
           // Check lang code is correct
           if (foundCookieLanguageWithLocale) {
             store.dispatch(
@@ -88,7 +89,7 @@ const init = async (
           req.cookies.langId &&
           req.cookies.langId != appState.selectedLangId
         ) {
-          const foundCookieLanguageWithId = appState.languages.findSingle(
+          const foundCookieLanguageWithId = ArrayLibrary.findSingle(appState.languages,
             '_id',
             req.cookies.langId
           );

@@ -5,6 +5,7 @@ import { useAppSelector } from '@redux/hooks';
 import { UrlUtil } from '@utils/url.util';
 import { EndPoints } from '@constants/endPoints';
 import { DateMask } from '@library/variable/date';
+import { DateLibrary } from '@library/variable/date';
 import { IPostGetPrevNextResultService } from 'types/services/post.service';
 
 type IComponentProps = {
@@ -42,7 +43,7 @@ const ComponentPageBlogPrevBlog = React.memo((props: IComponentProps) => {
               <span>{props.item.contents?.title}</span>
             </a>
             <div className="date">
-              <time dateTime={date.getStringWithMask(DateMask.DATE)}>
+              <time dateTime={DateLibrary.getStringWithMask(date, DateMask.DATE)}>
                 <span>{date.toDateString()}</span>
               </time>
             </div>

@@ -11,6 +11,7 @@ import { HelperUtil } from '@utils/helper.util';
 import { useEffectAfterDidMount } from '@library/react/hooks';
 import ComponentThemeNavbarDropdown from './dropdown';
 import ComponentThemeNavbarNavItem from './navItem';
+import { ArrayLibrary } from '@library/variable/array';
 
 const LoginButton = React.memo((props: { title: string }) => {
   return (
@@ -116,7 +117,7 @@ const ComponentThemeNavbar: IComponentWithServerSideProps<IComponentProps> =
                   }
 
                   const children =
-                    navigations.findMulti('parentId', item._id) ?? [];
+                    ArrayLibrary.findMulti(navigations, 'parentId', item._id);
 
                   if (children.length > 0) {
                     return (
