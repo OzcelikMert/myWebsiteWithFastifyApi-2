@@ -7,7 +7,7 @@ import { ISettingGetResultService } from 'types/services/setting.service';
 const getComponentElementContents = (component: IComponentGetResultService) => {
   return (key: string): IComponentElementContentModel | undefined =>
     component &&
-    ArrayLibrary.findSingle(component.elements, 'key', key)?.contents;
+    ArrayLibrary.findSingle(component.elements, 'key', key)?.contents[0];
 };
 
 const getSocialMediaURL = (

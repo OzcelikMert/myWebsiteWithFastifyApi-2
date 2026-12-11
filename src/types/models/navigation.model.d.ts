@@ -7,7 +7,7 @@ export interface INavigationModel {
   authorId: string;
   lastAuthorId: string;
   rank: number;
-  contents: INavigationContentModel;
+  contents: INavigationContentModel[];
   createdAt?: string;
   updatedAt?: string;
 }

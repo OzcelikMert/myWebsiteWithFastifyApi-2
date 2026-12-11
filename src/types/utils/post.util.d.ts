@@ -4,6 +4,6 @@ import {
 } from 'types/models/post.model';
 
 export interface IProductDataForProductsResultUtil {
-  contents?: IPostECommerceVariationContentModel;
+  contents: IPostECommerceVariationContentModel[];
   pricing: IPostECommercePricingModel;
 }

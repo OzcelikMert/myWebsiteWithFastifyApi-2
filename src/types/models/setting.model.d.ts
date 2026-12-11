@@ -6,7 +6,7 @@ export interface ISettingModel {
   logoTwo?: string;
   head?: string;
   script?: string;
-  seoContents: ISettingSeoContentModel;
+  seoContents: ISettingSeoContentModel[];
   contact?: ISettingContactModel;
   contactForms?: ISettingContactFormModel[];
   socialMedia?: ISettingSocialMediaModel[];

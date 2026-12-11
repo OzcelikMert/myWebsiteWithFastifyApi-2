@@ -7,7 +7,7 @@ import { StatusId } from '@constants/status';
 
 export interface INavigatePopulateService {
   _id: string;
-  contents: INavigationContentModel;
+  contents: INavigationContentModel[];
 }
 
 export interface INavigationAlternateService {
@@ -18,9 +18,8 @@ export type INavigationGetResultService = {
   author?: IUserPopulateService;
   lastAuthor?: IUserPopulateService;
   parent?: INavigationPopulateService;
-  contents?: INavigationContentModel;
   alternates?: INavigationAlternateService[];
-} & Omit<INavigationModel, 'contents'>;
+} & INavigationModel;
 
 export interface INavigationGetWithIdParamService {
   _id: string;

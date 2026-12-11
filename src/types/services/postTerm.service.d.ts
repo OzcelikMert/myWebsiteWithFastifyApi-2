@@ -17,7 +17,7 @@ export interface IPostTermPopulateService {
     title?: string;
     image?: string;
     url?: string;
-  };
+  }[];
 }
 
 export interface IPostTermAlternateService {
@@ -29,12 +29,11 @@ export interface IPostTermAlternateService {
 export type IPostTermGetResultService = {
   author?: IUserPopulateService;
   lastAuthor?: IUserPopulateService;
-  parent?: IPostTermPopulateService;
-  contents?: IPostTermContentModel;
+  parent: IPostTermPopulateService[];
   alternates?: IPostTermAlternateService[];
   postCount?: number;
   views?: number;
-} & Omit<IPostTermModel, 'contents'>;
+} & IPostTermModel;
 
 export interface IPostTermGetWithIdParamService {
   _id: string;

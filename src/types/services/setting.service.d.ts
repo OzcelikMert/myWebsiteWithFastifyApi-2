@@ -6,8 +6,7 @@ import { SettingProjectionKeys } from '@constants/settingProjections';
 
 export type ISettingGetResultService = {
   seoContentAlternates?: ISettingSeoContentAlternateService[];
-  seoContents?: ISettingSeoContentModel;
-} & Omit<ISettingModel, 'seoContents'>;
+} & ISettingModel;
 
 export type ISettingGetParamService = {
   langId?: string;

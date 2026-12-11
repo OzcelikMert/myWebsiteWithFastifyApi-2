@@ -18,7 +18,7 @@ export interface IPostModel {
   isNoIndex?: boolean;
   categories?: string[];
   tags?: string[];
-  contents: IPostContentModel;
+  contents: IPostContentModel[];
   beforeAndAfter?: IPostBeforeAndAfterModel;
   eCommerce?: IPostECommerceModel;
   components?: string[];
@@ -96,7 +96,7 @@ export interface IPostECommerceVariationModel<T = string> {
   rank: number;
   selectedVariations: IPostECommerceVariationSelectedModel<T>[];
   images: string[];
-  contents?: IPostECommerceVariationContentModel;
+  contents: IPostECommerceVariationContentModel[];
   inventory: IPostECommerceInventoryModel;
   shipping: IPostECommerceShippingModel;
   pricing: IPostECommercePricingModel;

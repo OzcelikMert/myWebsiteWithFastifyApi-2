@@ -14,13 +14,13 @@ const ComponentBlogCategory = React.memo((props: IComponentProps) => {
 
   const categoryURL = UrlUtil.createHref({
     url: url,
-    targetPath: EndPoints.BLOGS_WITH.CATEGORY(props.item.contents.url),
+    targetPath: EndPoints.BLOGS_WITH.CATEGORY(props.item.contents[0].url),
   });
 
   return (
     <a href={categoryURL} className="btn btn-light">
       {' '}
-      <span>{props.item.contents.title}</span>
+      <span>{props.item.contents[0].title}</span>
     </a>
   );
 });

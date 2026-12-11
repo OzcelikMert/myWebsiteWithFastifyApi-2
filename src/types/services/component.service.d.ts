@@ -10,9 +10,8 @@ export interface IComponentAlternateService {
 }
 
 export type IComponentGetResultServiceElement = {
-  contents?: IComponentElementContentModel;
   alternates?: IComponentAlternateService[];
-} & Omit<IComponentElementModel, 'contents'>;
+} & IComponentElementModel;
 
 export type IComponentGetResultService<T = { [key: string]: any }> = {
   author?: IUserPopulateService;

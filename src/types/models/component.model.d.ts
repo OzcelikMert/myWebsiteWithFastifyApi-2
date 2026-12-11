@@ -21,7 +21,7 @@ export interface IComponentElementModel {
   typeId: ElementTypeId;
   title: string;
   rank: number;
-  contents: IComponentElementContentModel;
+  contents: IComponentElementContentModel[];
   updatedAt?: string;
   createdAt?: string;
 }
