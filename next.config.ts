@@ -23,6 +23,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  sassOptions: {
+    loadPaths: [
+      'node_modules',
+      './node_modules/bootstrap/scss',
+      './src/assets/styles',
+    ],
+  },
   async rewrites() {
     return new Promise((resolve) => {
       resolve([

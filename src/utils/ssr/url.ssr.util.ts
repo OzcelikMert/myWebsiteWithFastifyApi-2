@@ -1,17 +1,22 @@
-import { IURL } from '@redux/features/appSlice';
-import { IncomingMessage, ServerResponse } from 'http';
-import absoluteUrl from 'next-absolute-url';
+import type { IURL } from '@redux/features/appSlice';
+import type { IncomingMessage, ServerResponse } from 'http';
 
 const get = (req: IncomingMessage): IURL => {
-  const paths = absoluteUrl(req);
+  const protocol =
+    (req.headers['x-forwarded-proto'] as string)?.split(',')[0] ??
+    'http';
+
+  const host =
+    (req.headers['x-forwarded-host'] as string)?.split(',')[0] ??
+    req.headers.host ??
+    'localhost';
+
+  const pathname = req.url !== '/' ? req.url ?? '' : '';
 
   return {
-    full: `${paths.protocol}//${paths.host}${req.url !== '/' ? `${req.url}` : ''}`.replace(
-      /\/$/,
-      ''
-    ),
-    base: `${paths.protocol}//${paths.host}`,
-    asPath: req.url !== '/' ? `${req.url}` : '',
+    full: `${protocol}://${host}${pathname}`.replace(/\/$/, ''),
+    base: `${protocol}://${host}`,
+    asPath: pathname,
   };
 };
 
@@ -19,10 +24,11 @@ const move = (res: ServerResponse<IncomingMessage>, newURL: string) => {
   res.writeHead(302, {
     Location: newURL,
   });
+
   return res.end();
 };
 
 export const UrlSSRUtil = {
-  get: get,
-  move: move,
+  get,
+  move,
 };

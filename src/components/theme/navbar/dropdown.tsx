@@ -1,8 +1,9 @@
-import React from 'react';
-import { INavigationGetResultService } from 'types/services/navigation.service';
-import { NavDropdown } from 'react-bootstrap';
-import ComponentThemeNavbarDropdownItem from './dropdownItem';
-import { ArrayLibrary } from '@library/variable/array';
+import React from "react";
+import { INavigationGetResultService } from "types/services/navigation.service";
+import { NavDropdown } from "react-bootstrap";
+import ComponentThemeNavbarDropdownItem from "./dropdownItem";
+import { ArrayLibrary } from "@library/variable/array";
+import { ContentUtils } from "@utils/content.util";
 
 type IComponentProps = {
   item: INavigationGetResultService;
@@ -14,18 +15,19 @@ type IComponentProps = {
 };
 
 const ComponentThemeNavbarDropdown = React.memo((props: IComponentProps) => {
+  const content = ContentUtils.getWithFallBack(props.item.contents);
   return (
     <NavDropdown
       renderMenuOnMount={true}
       show={props.checkIsActive(props.item._id)}
-      title={props.item.contents?.title}
-      drop={props.item.parentId ? 'end' : 'down'}
+      title={content?.title}
+      drop={props.item.parentId ? "end" : "down"}
       onMouseEnter={(event) => props.onToggleDropdown(props.item._id, true)}
       onMouseLeave={(event) => props.onToggleDropdown(props.item._id, false)}
       onClick={(event) => props.onToggleDropdown(props.item._id)}
     >
       {props.children.map((child, childIndex) => {
-        const children = ArrayLibrary.findMulti(props.items, 'parentId', child._id);
+        const children = ArrayLibrary.findMulti(props.items, "parentId", child._id);
 
         if (children.length > 0) {
           return (

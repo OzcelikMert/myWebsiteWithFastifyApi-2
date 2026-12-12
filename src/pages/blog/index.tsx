@@ -1,25 +1,26 @@
-import React from 'react';
-import { PostService } from '@services/post.service';
-import { PostTypeId } from '@constants/postTypes';
-import { StatusId } from '@constants/status';
+import React from "react";
+import { PostService } from "@services/post.service";
+import { PostTypeId } from "@constants/postTypes";
+import { StatusId } from "@constants/status";
 import {
   IPostGetManyResultService,
   IPostGetResultService,
   IPostGetPrevNextResultService,
-} from 'types/services/post.service';
-import HTMLReactParser from 'html-react-parser';
-import ComponentAppLayout from '@components/app/layout';
-import ComponentBlog from '@components/elements/blog';
-import { useAppSelector } from '@redux/hooks';
-import { wrapper } from '@redux/store';
-import { setPageState, setQueriesState } from '@redux/features/pageSlice';
-import { selectTranslation } from '@redux/features/translationSlice';
-import { VariableLibrary } from '@library/variable';
-import ComponentPageBlogAuthor from '@components/pages/blog/author';
-import ComponentPageBlogCategory from '@components/pages/blog/category';
-import ComponentPageBlogPrevBlog from '@components/pages/blog/prevBlog';
-import ComponentPageBlogNextBlog from '@components/pages/blog/nextBlog';
-import ComponentPageBlogHeaderButtons from '@components/pages/blog/headerButtons';
+} from "types/services/post.service";
+import HTMLReactParser from "html-react-parser";
+import ComponentAppLayout from "@components/app/layout";
+import ComponentBlog from "@components/elements/blog";
+import { useAppSelector } from "@redux/hooks";
+import { wrapper } from "@redux/store";
+import { setPageState, setQueriesState } from "@redux/features/pageSlice";
+import { selectTranslation } from "@redux/features/translationSlice";
+import { VariableLibrary } from "@library/variable";
+import ComponentPageBlogAuthor from "@components/pages/blog/author";
+import ComponentPageBlogCategory from "@components/pages/blog/category";
+import ComponentPageBlogPrevBlog from "@components/pages/blog/prevBlog";
+import ComponentPageBlogNextBlog from "@components/pages/blog/nextBlog";
+import ComponentPageBlogHeaderButtons from "@components/pages/blog/headerButtons";
+import { ContentUtils } from "@utils/content.util";
 
 type IPageQueries = {
   blog: IPostGetResultService | null;
@@ -30,30 +31,29 @@ type IPageQueries = {
 };
 
 export default function PageBlogURL() {
-  const queries = useAppSelector(
-    (state) => state.pageState.queries as IPageQueries
-  );
+  const queries = useAppSelector((state) => state.pageState.queries as IPageQueries);
   const t = useAppSelector(selectTranslation);
 
   const blog = queries.blog;
+  const blogContent = ContentUtils.getWithFallBack(blog?.contents);
   const prevBlog = queries.prevBlog;
   const nextBlog = queries.nextBlog;
 
   const onClickShare = async () => {
     navigator.share({
-      title: typeof window != 'undefined' ? window.document.title : '',
-      text: blog?.contents?.shortContent,
-      url: typeof window != 'undefined' ? window.location.href : '',
+      title: typeof window != "undefined" ? window.document.title : "",
+      text: blogContent?.shortContent,
+      url: typeof window != "undefined" ? window.location.href : "",
     });
   };
 
-  const title = blog?.contents?.title || '404';
+  const title = blogContent?.title || "404";
 
   return (
     <ComponentAppLayout
-      pageTitle={`${t('blog')} - ${title}`}
-      headerBgImage={blog?.contents?.image}
-      headerContent={blog?.contents?.shortContent}
+      pageTitle={`${t("blog")} - ${title}`}
+      headerBgImage={blogContent?.image}
+      headerContent={blogContent?.shortContent}
       headerButtons={
         blog ? (
           <ComponentPageBlogHeaderButtons
@@ -66,15 +66,13 @@ export default function PageBlogURL() {
       <div className="page page-blog">
         <section className="blog-section">
           <div className="container">
-            <article title={blog?.contents?.title}>
+            <article title={blogContent?.title}>
               <div className="content">
-                {blog?.contents?.content
-                  ? HTMLReactParser(blog?.contents?.content || '')
-                  : null}
+                {blogContent?.content ? HTMLReactParser(blogContent.content) : null}
               </div>
               <div className="content-bottom mt-5">
                 <div className="categories pb-3 border-bottom">
-                  <h6 className="fw-bold">{t('categories')}</h6>
+                  <h6 className="fw-bold">{t("categories")}</h6>
                   <div className="blog-category-badges">
                     {blog?.categories?.map((category, index) => (
                       <ComponentPageBlogCategory
@@ -86,7 +84,7 @@ export default function PageBlogURL() {
                   </div>
                 </div>
                 <div className="authors mt-3">
-                  <h6 className="fw-bold">{'authors'}</h6>
+                  <h6 className="fw-bold">{"authors"}</h6>
                   {[blog?.author, ...(blog?.authors ?? [])].map(
                     (author, index) =>
                       author && (
@@ -94,42 +92,34 @@ export default function PageBlogURL() {
                           key={`blog-author-${author._id}`}
                           item={author}
                           index={index}
-                          date={blog?.updatedAt ?? ''}
+                          date={blog?.updatedAt ?? ""}
                         />
-                      )
+                      ),
                   )}
                 </div>
               </div>
             </article>
             <div className="prev-next mt-5 blogs">
               <div className="title border-bottom">
-                <h6 className="d-inline-block w-50">{t('previous')}</h6>
-                <h6 className="d-inline-block w-50 text-end">{t('next')}</h6>
+                <h6 className="d-inline-block w-50">{t("previous")}</h6>
+                <h6 className="d-inline-block w-50 text-end">{t("next")}</h6>
               </div>
               <div className="row">
                 <div className="col-md-6 text-start">
-                  {prevBlog ? (
-                    <ComponentPageBlogPrevBlog item={prevBlog} />
-                  ) : null}
+                  {prevBlog ? <ComponentPageBlogPrevBlog item={prevBlog} /> : null}
                 </div>
                 <div className="col-md-6 text-end">
-                  {nextBlog ? (
-                    <ComponentPageBlogNextBlog item={nextBlog} />
-                  ) : null}
+                  {nextBlog ? <ComponentPageBlogNextBlog item={nextBlog} /> : null}
                 </div>
               </div>
             </div>
             <div className="blogs mt-5">
               <div className="title border-bottom">
-                <h6>{t('blogsYouMightLike')}</h6>
+                <h6>{t("blogsYouMightLike")}</h6>
               </div>
               <div className="row">
                 {queries.blogsMightLike?.map((item, index) => (
-                  <ComponentBlog
-                    className={`col-md-4 mt-4`}
-                    item={item}
-                    index={index}
-                  />
+                  <ComponentBlog className={`col-md-4 mt-4`} item={item} index={index} />
                 ))}
               </div>
             </div>
@@ -140,102 +130,94 @@ export default function PageBlogURL() {
   );
 }
 
-export const getServerSideProps = wrapper.getServerSideProps(
-  (store) => async (context) => {
-    const req = context.req;
-    const res = context.res;
+export const getServerSideProps = wrapper.getServerSideProps((store) => async (context) => {
+  const req = context.req;
+  const res = context.res;
 
-    const { appState } = store.getState();
+  const { appState } = store.getState();
 
-    const queries: IPageQueries = {
-      blog: null,
-      blogsMightLike: null,
-      nextBlog: null,
-      prevBlog: null,
-      url: '',
-    };
+  const queries: IPageQueries = {
+    blog: null,
+    blogsMightLike: null,
+    nextBlog: null,
+    prevBlog: null,
+    url: "",
+  };
 
-    const url = decodeURI((context.query?.url as string) || '');
-    queries.url = url;
+  const url = decodeURI((context.query?.url as string) || "");
+  queries.url = url;
 
-    if (!VariableLibrary.isEmpty(url)) {
-      const serviceResultBlog = await PostService.getWithURL(
+  if (!VariableLibrary.isEmpty(url)) {
+    const serviceResultBlog = await PostService.getWithURL(
+      {
+        typeId: PostTypeId.Blog,
+        url: url,
+        langId: appState.selectedLangId,
+        statusId: StatusId.Active,
+      },
+      req.abortController.signal,
+    );
+
+    if (serviceResultBlog.status && serviceResultBlog.data) {
+      const blog = serviceResultBlog.data;
+
+      await PostService.updateViewWithId(
         {
-          typeId: PostTypeId.Blog,
+          _id: blog._id,
+          typeId: blog.typeId,
+          langId: appState.selectedLangId,
           url: url,
+        },
+        req.abortController.signal,
+      );
+
+      queries.blog = blog;
+
+      const serviceResultBlogPrevNext = await PostService.getPrevNextWithId(
+        {
+          _id: blog._id,
+          typeId: blog.typeId,
           langId: appState.selectedLangId,
           statusId: StatusId.Active,
         },
-        req.abortController.signal
+        req.abortController.signal,
       );
 
-      if (serviceResultBlog.status && serviceResultBlog.data) {
-        const blog = serviceResultBlog.data;
-
-        await PostService.updateViewWithId(
-          {
-            _id: blog._id,
-            typeId: blog.typeId,
-            langId: appState.selectedLangId,
-            url: url,
-          },
-          req.abortController.signal
-        );
-
-        queries.blog = blog;
-
-        const serviceResultBlogPrevNext = await PostService.getPrevNextWithId(
-          {
-            _id: blog._id,
-            typeId: blog.typeId,
-            langId: appState.selectedLangId,
-            statusId: StatusId.Active,
-          },
-          req.abortController.signal
-        );
-
-        if (
-          serviceResultBlogPrevNext.status &&
-          serviceResultBlogPrevNext.data
-        ) {
-          queries.prevBlog = serviceResultBlogPrevNext.data.prev || null;
-          queries.nextBlog = serviceResultBlogPrevNext.data.next || null;
-        }
-
-        const serviceResultBlogsMightLike = await PostService.getMany(
-          {
-            typeId: [blog.typeId],
-            categories: blog.categories?.map((category) => category._id),
-            langId: appState.selectedLangId,
-            statusId: StatusId.Active,
-            count: 3,
-            ignorePostId: [
-              blog._id,
-              ...(serviceResultBlogPrevNext.data?.next
-                ? [serviceResultBlogPrevNext.data.next._id]
-                : []),
-              ...(serviceResultBlogPrevNext.data?.prev
-                ? [serviceResultBlogPrevNext.data.prev._id]
-                : []),
-            ],
-          },
-          req.abortController.signal
-        );
-
-        if (
-          serviceResultBlogsMightLike.status &&
-          serviceResultBlogsMightLike.data
-        ) {
-          queries.blogsMightLike = serviceResultBlogsMightLike.data;
-        }
-
-        store.dispatch(setQueriesState(queries));
-        store.dispatch(setPageState(blog));
+      if (serviceResultBlogPrevNext.status && serviceResultBlogPrevNext.data) {
+        queries.prevBlog = serviceResultBlogPrevNext.data.prev || null;
+        queries.nextBlog = serviceResultBlogPrevNext.data.next || null;
       }
-    }
 
-    return {
-      props: {},
-    };
+      const serviceResultBlogsMightLike = await PostService.getMany(
+        {
+          typeId: [blog.typeId],
+          categories: blog.categories?.map((category) => category._id),
+          langId: appState.selectedLangId,
+          statusId: StatusId.Active,
+          count: 3,
+          ignorePostId: [
+            blog._id,
+            ...(serviceResultBlogPrevNext.data?.next
+              ? [serviceResultBlogPrevNext.data.next._id]
+              : []),
+            ...(serviceResultBlogPrevNext.data?.prev
+              ? [serviceResultBlogPrevNext.data.prev._id]
+              : []),
+          ],
+        },
+        req.abortController.signal,
+      );
+
+      if (serviceResultBlogsMightLike.status && serviceResultBlogsMightLike.data) {
+        queries.blogsMightLike = serviceResultBlogsMightLike.data;
+      }
+
+      store.dispatch(setQueriesState(queries));
+      store.dispatch(setPageState(blog));
+    }
   }
-);
+
+  return {
+    props: {},
+  };
+});

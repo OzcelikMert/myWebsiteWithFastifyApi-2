@@ -1,16 +1,17 @@
-import React from 'react';
-import Image from 'next/image';
-import { ImageSourceUtil } from '@utils/imageSource.util';
-import { IPostGetManyResultService } from 'types/services/post.service';
-import { UrlUtil } from '@utils/url.util';
-import { EndPoints } from '@constants/endPoints';
-import { DateMask } from '@library/variable/date';
-import { DateLibrary } from '@library/variable/date';
-import { useAppSelector } from '@redux/hooks';
-import { selectTranslation } from '@redux/features/translationSlice';
-import ComponentBlogAuthorImage from './authorImage';
-import ComponentBlogAuthor from './author';
-import ComponentBlogCategory from './category';
+import React from "react";
+import Image from "next/image";
+import { ImageSourceUtil } from "@utils/imageSource.util";
+import { IPostGetManyResultService } from "types/services/post.service";
+import { UrlUtil } from "@utils/url.util";
+import { EndPoints } from "@constants/endPoints";
+import { DateMask } from "@library/variable/date";
+import { DateLibrary } from "@library/variable/date";
+import { useAppSelector } from "@redux/hooks";
+import { selectTranslation } from "@redux/features/translationSlice";
+import ComponentBlogAuthorImage from "./authorImage";
+import ComponentBlogAuthor from "./author";
+import ComponentBlogCategory from "./category";
+import { ContentUtils } from "@utils/content.util";
 
 type IComponentProps = {
   item: IPostGetManyResultService;
@@ -28,31 +29,24 @@ type IComponentProps = {
 const ComponentBlog = React.memo((props: IComponentProps) => {
   const url = useAppSelector((state) => state.appState.url);
   const t = useAppSelector(selectTranslation);
+  const content = ContentUtils.getWithFallBack(props.item.contents);
 
   const blogURL = UrlUtil.createHref({
     url: url,
-    targetPath: EndPoints.BLOG_WITH.URL(props.item.contents?.url),
+    targetPath: EndPoints.BLOG_WITH.URL(content?.url),
   });
-  const date = new Date(props.item.createdAt ?? '');
-  const authors =
-    props.item.authors?.filter((item) => typeof item !== 'undefined') ?? [];
-  const categories =
-    props.item.categories?.filter((item) => typeof item !== 'undefined') ?? [];
+  const date = new Date(props.item.createdAt ?? "");
+  const authors = props.item.authors?.filter((item) => typeof item !== "undefined") ?? [];
+  const categories = props.item.categories?.filter((item) => typeof item !== "undefined") ?? [];
 
   return (
-    <article
-      key={props.item._id}
-      className={props.className}
-      title={props.item.contents?.title}
-    >
+    <article key={props.item._id} className={props.className} title={content?.title}>
       <div className="card">
         <div className="card-header hover-top">
           <a href={blogURL} className="img-link">
             <Image
-              src={ImageSourceUtil.getUploadedImageSrc(
-                props.item.contents?.image
-              )}
-              alt={props.item.contents?.title ?? ''}
+              src={ImageSourceUtil.getUploadedImageSrc(content?.image)}
+              alt={content?.title ?? ""}
               className="img-fluid"
               width={props.imageWidth ?? 500}
               height={props.imageHeight ?? 250}
@@ -72,11 +66,9 @@ const ComponentBlog = React.memo((props: IComponentProps) => {
             </div>
           )}
           <a href={blogURL} className="card-title">
-            <span>{props.item.contents?.title}</span>
+            <span>{content?.title}</span>
           </a>
-          {props.hideShortContent ? null : (
-            <p className="card-text">{props.item.contents?.shortContent}</p>
-          )}
+          {props.hideShortContent ? null : <p className="card-text">{content?.shortContent}</p>}
         </div>
         <div className="card-footer">
           <div className="meta">
@@ -95,7 +87,7 @@ const ComponentBlog = React.memo((props: IComponentProps) => {
             </div>
             <div className="meta-contents">
               <div className="meta-authors">
-                {t('by')}{' '}
+                {t("by")}{" "}
                 {authors.map((author, index) => (
                   <ComponentBlogAuthor
                     key={`blog-author-${author._id}`}

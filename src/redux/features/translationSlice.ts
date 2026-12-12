@@ -1,6 +1,7 @@
-import { createSelector, createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { ILanguageKeys } from 'types/constants/languageKeys';
-import { IComponentGetResultService } from 'types/services/component.service';
+import { createSelector, createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { ILanguageKeys } from "types/constants/languageKeys";
+import { IComponentGetResultService } from "types/services/component.service";
+import { ContentUtils } from "@utils/content.util";
 
 export interface ITranslationState {
   resources: { [key: string]: string };
@@ -11,20 +12,17 @@ const initialState: ITranslationState = {
 };
 
 const translationSlice = createSlice({
-  name: 'translationState',
+  name: "translationState",
   initialState,
   reducers: {
-    setTranslationState: (
-      state,
-      action: PayloadAction<IComponentGetResultService>
-    ) => {
+    setTranslationState: (state, action: PayloadAction<IComponentGetResultService>) => {
       state.resources =
         action.payload.elements.reduce(
           (a, v) => ({
             ...a,
-            [v.key]: v.contents?.content || '',
+            [v.key]: ContentUtils.getWithFallBack(v.contents)?.content || "",
           }),
-          {}
+          {},
         ) || {};
     },
   },
@@ -34,17 +32,13 @@ export const { setTranslationState } = translationSlice.actions;
 
 export const translationReducer = translationSlice.reducer;
 
-export const selectResources = (state: {
-  translationState: ITranslationState;
-}) => state.translationState.resources;
+export const selectResources = (state: { translationState: ITranslationState }) =>
+  state.translationState.resources;
 
 export const selectTranslation = createSelector(
   [selectResources],
   (resources) =>
-    (
-      key: ILanguageKeys,
-      variables?: string[] | { [key: string]: string }
-    ): string => {
+    (key: ILanguageKeys, variables?: string[] | { [key: string]: string }): string => {
       let item = resources[key] || key;
       if (variables) {
         if (Array.isArray(variables)) {
@@ -53,10 +47,10 @@ export const selectTranslation = createSelector(
           }
         } else {
           Object.keys(variables).forEach((variableKey) => {
-            item = item.replace('{{${variableKey}}}', variables[variableKey]);
+            item = item.replace("{{${variableKey}}}", variables[variableKey]);
           });
         }
       }
       return item;
-    }
+    },
 );

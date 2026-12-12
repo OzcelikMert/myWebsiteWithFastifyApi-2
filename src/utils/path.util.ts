@@ -2,6 +2,10 @@ const getApiURL = (isWebsocket?: boolean) => {
   return `${ isWebsocket ? process.env.API_WEBSOCKET_PROTOCOL : process.env.API_PROTOCOL}://${process.env.API_HOST}${process.env.API_PORT ? `:${process.env.API_PORT}` : ''}`;
 };
 
+const getPanelURL = () => {
+  return `${process.env.PANEL_PROTOCOL}://${process.env.PANEL_HOST}${process.env.PANEL_PORT ? `:${process.env.PANEL_PORT}` : ''}`;
+};
+
 const getImageURL = () => {
   return `${getApiURL()}/uploads/images/`;
 };
@@ -29,9 +33,10 @@ const createPath = (...paths: (number | string | undefined)[]) => {
 };
 
 export const PathUtil = {
-  getApiURL: getApiURL,
-  getImageURL: getImageURL,
-  getFlagURL: getFlagURL,
-  createPath: createPath,
-  getStaticURL: getStaticURL,
+  getApiURL,
+  getImageURL,
+  getFlagURL,
+  createPath,
+  getStaticURL,
+  getPanelURL
 };

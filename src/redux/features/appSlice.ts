@@ -1,6 +1,6 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { ILanguageGetResultService } from 'types/services/language.service';
-import { ISettingGetResultService } from 'types/services/setting.service';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { ILanguageGetResultService } from "types/services/language.service";
+import { ISettingGetResultService } from "types/services/setting.service";
 
 export interface ICookies {
   langCode?: string;
@@ -24,54 +24,42 @@ export interface IAppState {
 }
 
 const initialState: IAppState = {
-  settings: {},
+  settings: { seoContents: [] },
   languages: [],
-  selectedLangId: '',
-  selectedLangCode: '',
-  defaultLangId: '',
+  selectedLangId: "",
+  selectedLangCode: "",
+  defaultLangId: "",
   cookies: {},
   url: {
-    full: '',
-    asPath: '',
-    base: '',
+    full: "",
+    asPath: "",
+    base: "",
   },
 };
 
 const appSlice = createSlice({
-  name: 'appState',
+  name: "appState",
   initialState,
   reducers: {
-    setSettingsState(state, action: PayloadAction<IAppState['settings']>) {
+    setSettingsState(state, action: PayloadAction<IAppState["settings"]>) {
       state.settings = action.payload;
     },
-    setLanguagesState(state, action: PayloadAction<IAppState['languages']>) {
+    setLanguagesState(state, action: PayloadAction<IAppState["languages"]>) {
       state.languages = action.payload;
     },
-    setSelectedLangIdState(
-      state,
-      action: PayloadAction<IAppState['selectedLangId']>
-    ) {
+    setSelectedLangIdState(state, action: PayloadAction<IAppState["selectedLangId"]>) {
       state.selectedLangId = action.payload;
     },
-    setSelectedLangCodeState(
-      state,
-      action: PayloadAction<IAppState['selectedLangCode']>
-    ) {
+    setSelectedLangCodeState(state, action: PayloadAction<IAppState["selectedLangCode"]>) {
       state.selectedLangCode = action.payload;
     },
-    setDefaultLangIdState(
-      state,
-      action: PayloadAction<IAppState['defaultLangId']>
-    ) {
+    setDefaultLangIdState(state, action: PayloadAction<IAppState["defaultLangId"]>) {
       state.defaultLangId = action.payload;
     },
-    setCookiesState(
-      state,
-      action: PayloadAction<Partial<IAppState['cookies']>>
-    ) {
+    setCookiesState(state, action: PayloadAction<Partial<IAppState["cookies"]>>) {
       state.cookies = Object.assign(state.cookies, action.payload);
     },
-    setURLState(state, action: PayloadAction<Partial<IAppState['url']>>) {
+    setURLState(state, action: PayloadAction<Partial<IAppState["url"]>>) {
       state.url = Object.assign(state.url, action.payload);
     },
   },

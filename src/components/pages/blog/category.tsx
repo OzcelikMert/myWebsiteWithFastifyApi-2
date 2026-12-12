@@ -1,8 +1,9 @@
-import React from 'react';
-import { useAppSelector } from '@redux/hooks';
-import { UrlUtil } from '@utils/url.util';
-import { EndPoints } from '@constants/endPoints';
-import { IPostTermPopulateService } from 'types/services/postTerm.service';
+import React from "react";
+import { useAppSelector } from "@redux/hooks";
+import { UrlUtil } from "@utils/url.util";
+import { EndPoints } from "@constants/endPoints";
+import { IPostTermPopulateService } from "types/services/postTerm.service";
+import { ContentUtils } from "@utils/content.util";
 
 type IComponentProps = {
   item: IPostTermPopulateService;
@@ -11,16 +12,17 @@ type IComponentProps = {
 
 const ComponentPageBlogCategory = React.memo((props: IComponentProps) => {
   const appState = useAppSelector((state) => state.appState);
+  const content = ContentUtils.getWithFallBack(props.item.contents);
 
   const categoryURL = UrlUtil.createHref({
     url: appState.url,
-    targetPath: EndPoints.BLOGS_WITH.CATEGORY(props.item.contents.url),
+    targetPath: EndPoints.BLOGS_WITH.CATEGORY(content?.url),
   });
 
   return (
     <a href={categoryURL} className="btn btn-light">
-      {' '}
-      <span>{props.item.contents.title}</span>
+      {" "}
+      <span>{content?.title}</span>
     </a>
   );
 });
